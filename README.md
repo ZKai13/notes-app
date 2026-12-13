@@ -63,6 +63,14 @@ npm run build   # installs dependencies and builds the frontend
 npm start       # Express serves the API and the built frontend on port 3000
 ```
 
+### Run with Docker
+
+```bash
+docker compose up --build
+```
+
+Open http://localhost:3000. The database is stored in a Docker volume (`notes-data`), so notes are kept when the container is stopped or rebuilt. To delete the data as well, run `docker compose down -v`.
+
 ### Environment variables
 
 | Variable  | Default     | Purpose                              |
