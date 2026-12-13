@@ -3,7 +3,7 @@ const path = require('path');
 const app = express();
 const db = require('./db');
 
-app.use(express.json()); // 让 server 能读懂前端发来的 JSON
+app.use(express.json()); // parse JSON request bodies
 
 app.get('/api/hello', (req, res) => {
   res.json({ message: 'it works' });
@@ -60,7 +60,7 @@ app.put('/api/notes/:id', (req, res) => {
   res.json(note);
 });
 
-// 生产环境：Express 直接提供打包好的前端
+// Production: serve the built frontend, so one service runs the whole app
 const distPath = path.join(__dirname, '..', 'client', 'dist');
 app.use(express.static(distPath));
 app.use((req, res) => {
