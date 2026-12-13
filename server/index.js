@@ -5,10 +5,6 @@ const db = require('./db');
 
 app.use(express.json()); // parse JSON request bodies
 
-app.get('/api/hello', (req, res) => {
-  res.json({ message: 'it works' });
-});
-
 app.get('/api/notes', (req, res) => {
   const notes = db.prepare('SELECT * FROM notes').all();
   res.json(notes);
